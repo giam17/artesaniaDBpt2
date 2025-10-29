@@ -1,0 +1,180 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<style>
+    .hero-gradient {
+        background: radial-gradient(1200px 600px at 20% -10%, rgba(13,110,253,.25), transparent 60%),
+                    radial-gradient(800px 400px at 90% -10%, rgba(25,135,84,.25), transparent 60%),
+                    linear-gradient(180deg, #0d1117 0%, #0b1324 100%);
+    }
+    .glass {
+        backdrop-filter: blur(8px);
+        background: rgba(255,255,255,.06);
+        border: 1px solid rgba(255,255,255,.1)!important;
+        transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+    }
+    .glass:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(0,0,0,.25);
+        border-color: rgba(255,255,255,.2)!important;
+    }
+    .btn-soft {
+        background: rgba(255,255,255,.08);
+        border-color: transparent;
+    }
+    .btn-soft:hover { background: rgba(255,255,255,.15); }
+    .accent-dot {
+        width: 10px; height: 10px; border-radius: 9999px; display: inline-block; margin-right: .5rem;
+    }
+</style>
+
+<div class="hero-gradient text-white">
+    <div class="container py-5 py-lg-6">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <div class="d-inline-flex align-items-center gap-2 mb-3">
+                    <span class="accent-dot" style="background:#0d6efd;"></span>
+                    <small class="text-opacity-75">Panel principal</small>
+                </div>
+                <h1 class="display-5 fw-bold mb-3">Sistema de Artesanías</h1>
+                <p class="lead text-opacity-75 mb-4">
+                    Gestiona <strong>Productos</strong>, <strong>Clientes</strong>, <strong>Pedidos</strong> y sus <strong>Detalles</strong> desde un solo lugar.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a asp-controller="Pedidos" asp-action="Create" class="btn btn-light text-dark">
+                        <i class="bi bi-plus-circle me-2"></i>Nuevo Pedido
+                    </a>
+                    <a asp-controller="Productos" asp-action="Index" class="btn btn-outline-light">
+                        <i class="bi bi-box-seam me-2"></i>Ver Productos
+                    </a>
+                    <a asp-controller="Clientes" asp-action="Index" class="btn btn-soft text-white border">
+                        <i class="bi bi-people me-2"></i>Clientes
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="card glass shadow-sm border-0">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="bi bi-lightning-charge-fill text-warning fs-3 me-2"></i>
+                            <h5 class="mb-0">Atajos rápidos</h5>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <a asp-controller="Productos" asp-action="Create" class="btn w-100 btn-outline-light">
+                                    <i class="bi bi-bag-plus me-2"></i>Agregar producto
+                                </a>
+                            </div>
+                            <div class="col-6">
+                                <a asp-controller="Clientes" asp-action="Create" class="btn w-100 btn-outline-light">
+                                    <i class="bi bi-person-plus me-2"></i>Nuevo cliente
+                                </a>
+                            </div>
+                            <div class="col-12">
+                                <div class="small text-opacity-75">
+                                    Tip: en <strong>Pedidos</strong>, <strong>Detalles</strong> y <strong>Productos</strong> usa el separador decimal con <strong>punto</strong> (ej. 12.50).
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+            <div class="card glass h-100 border-0">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3"><i class="bi bi-box-seam display-5 text-primary"></i></div>
+                    <h5 class="card-title">Productos</h5>
+                    <p class="card-text text-white-50">Administra el catálogo disponible.</p>
+                    <a asp-controller="Productos" asp-action="Index" class="btn btn-outline-primary w-100">
+                        Ir a Productos
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card glass h-100 border-0">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3"><i class="bi bi-people display-5 text-success"></i></div>
+                    <h5 class="card-title">Clientes</h5>
+                    <p class="card-text text-white-50">Gestiona la información de tus clientes.</p>
+                    <a asp-controller="Clientes" asp-action="Index" class="btn btn-outline-success w-100">
+                        Ir a Clientes
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card glass h-100 border-0">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3"><i class="bi bi-cart-check display-5 text-warning"></i></div>
+                    <h5 class="card-title">Pedidos</h5>
+                    <p class="card-text text-white-50">Controla los pedidos de clientes.</p>
+                    <a asp-controller="Pedidos" asp-action="Index" class="btn btn-outline-warning w-100">
+                        Ir a Pedidos
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card glass h-100 border-0">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3"><i class="bi bi-list-check display-5 text-danger"></i></div>
+                    <h5 class="card-title">Detalles</h5>
+                    <p class="card-text text-white-50">Visualiza y edita ítems por pedido.</p>
+                    <a asp-controller="DetallesPedido" asp-action="Index" class="btn btn-outline-danger w-100">
+                        Ir a Detalles
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mt-1">
+        <div class="col-lg-8">
+            <div class="card glass border-0 h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="bi bi-info-circle text-primary fs-4 me-2"></i>
+                        <h5 class="mb-0">Indicaciones</h5>
+                    </div>
+                    <ul class="mb-0 text-white-50">
+                        <li>Los montos y precios usan <strong>punto</strong> como separador decimal.</li>
+                        <li>Verifica el stock al crear <strong>Detalles</strong> de pedido.</li>
+                        <li>Para búsquedas rápidas, utiliza palabras clave en los listados.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card glass border-0 h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="bi bi-check2-square text-success fs-4 me-2"></i>
+                        <h5 class="mb-0">Acciones frecuentes</h5>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <a asp-controller="Productos" asp-action="Create" class="btn btn-outline-light">
+                            <i class="bi bi-bag-plus me-2"></i> Nuevo producto
+                        </a>
+                        <a asp-controller="Clientes" asp-action="Create" class="btn btn-outline-light">
+                            <i class="bi bi-person-plus me-2"></i> Nuevo cliente
+                        </a>
+                        <a asp-controller="Pedidos" asp-action="Create" class="btn btn-outline-light">
+                            <i class="bi bi-cart-plus me-2"></i> Nuevo pedido
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

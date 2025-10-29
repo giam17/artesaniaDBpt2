@@ -1,0 +1,81 @@
+﻿@model practicamvc.ViewModels.RegisterViewModel
+@{
+    ViewData["Title"] = "Registro de usuario";
+}
+
+<style>
+    .btn-gradient {
+        background: linear-gradient(90deg, #0d6efd, #6610f2);
+        color: #fff;
+        border: none;
+        transition: all .2s ease;
+    }
+
+        .btn-gradient:hover {
+            background: linear-gradient(90deg, #6610f2, #0d6efd);
+            box-shadow: 0 0 10px rgba(13,110,253,.3);
+        }
+
+    .title-colored {
+        color: #0d6efd;
+    }
+
+    label {
+        color: #495057;
+    }
+</style>
+
+<div class="container py-5" style="max-width: 600px;">
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+            <h2 class="text-center mb-4 fw-bold title-colored">Crear cuenta nueva</h2>
+
+            <form asp-action="Register" method="post" novalidate>
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="form-floating mb-3">
+                    <input asp-for="NombreCompleto" class="form-control" placeholder="Nombre completo" required />
+                    <label asp-for="NombreCompleto"></label>
+                    <span asp-validation-for="NombreCompleto" class="text-danger small"></span>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input asp-for="Email" class="form-control" placeholder="correo@ejemplo.com" inputmode="email" required />
+                    <label asp-for="Email"></label>
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input asp-for="Password" class="form-control" placeholder="Contraseña" type="password" required />
+                    <label asp-for="Password"></label>
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input asp-for="ConfirmPassword" class="form-control" placeholder="Confirmar contraseña" type="password" required />
+                    <label asp-for="ConfirmPassword"></label>
+                    <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                </div>
+
+                <div class="form-floating mb-4">
+                    <input asp-for="FechaNacimiento" class="form-control" type="date" required />
+                    <label asp-for="FechaNacimiento"></label>
+                    <span asp-validation-for="FechaNacimiento" class="text-danger small"></span>
+                </div>
+
+                <button type="submit" class="btn btn-gradient w-100 py-2 fs-5">Registrarse</button>
+
+                <p class="text-center mt-4 mb-0 text-muted">
+                    ¿Ya tienes cuenta?
+                    <a asp-action="Login" class="fw-semibold text-decoration-none" style="color:#6610f2;">Inicia sesión aquí</a>
+                </p>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
